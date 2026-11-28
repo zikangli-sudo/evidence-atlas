@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Atlas | How a verdict is assigned</title>
+<style>body{max-width:860px;margin:auto;padding:36px 24px;color:#19392f;font:17px/1.55 system-ui}h1{font:46px/1.1 Georgia;margin:12px 0}h2{margin:1.6em 0 .4em}p{margin:.6em 0}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #c8d5ce;padding:9px 6px}th{background:#edf4ef}pre{background:#eff5ef;overflow-x:auto;padding:18px}a{color:#185746}small{color:#47675a}</style>
+<p><a href="index.html">Back to cases</a></p><small>BIOINF 535 · Evidence Atlas</small><h1>How a verdict is assigned</h1>
+<p>Two sentences can name the same drug and disease but ask different questions. A trial report can establish that a drug was studied. Checking an approved use requires a record that identifies an approved indication.</p>
+<h2>From sentence to verdict</h2>
+<pre aria-label="Decision diagram">One drug + one supported relationship + one gene or disease
+  ↓
+Resolve names and complete all applicable lookups
+  ├─ Unsupported wording, ambiguous name or failed lookup → stop
+  ├─ Complete lookup with no matching pair → absent
+  └─ Matching pair
+      ├─ Gene: both inhibitor and activator → records disagree
+      ├─ Gene: only the opposite direction → conflict
+      ├─ Requested type, trial or approval established → supported
+      └─ Pair present, required evidence missing → incomplete</pre>
+<table><thead><tr><th>Verdict</th><th>Sentence from the 50 cases</th><th>Reason in the saved records</th></tr></thead><tbody>
+<tr><td>Supported</td><td>Dabrafenib is used for melanoma.</td><td>Open Targets lists an approved indication for the matched disease.</td></tr>
+<tr><td>Conflict</td><td>Dabrafenib activates BRAF.</td><td>The pair has an inhibitor annotation and no activator annotation.</td></tr>
+<tr><td>Records disagree</td><td>Vemurafenib inhibits BRAF.</td><td>The pair has both types. The reader can inspect their individual sources and contexts.</td></tr>
+<tr><td>Absent</td><td>Gefitinib inhibits MAP2K1.</td><td>Both relationship lookups completed with no row for this exact pair.</td></tr>
+<tr><td>Incomplete</td><td>Dabrafenib inhibits TP53.</td><td>The pair has an interaction record with insufficient detail to establish inhibition.</td></tr></tbody></table>
+<h2>One case from start to finish</h2>
+<p>For “Dabrafenib is used for melanoma,” the parser resolves dabrafenib to CHEMBL2028663 and melanoma to MONDO_0005105. It looks up the drug’s indications in Open Targets. DGIdb covers drug–gene interactions, so this disease claim has one applicable database.</p>
+<p>All 74 reports match the entity pair. Three carry both the indication type and the approval stage. The other 71 document trials. The rule assigns <strong>supported</strong> from the three approval records. The archived model explanation cites rows 0, 1 and 2. The database stage does not by itself establish approval by a particular agency or for every patient subgroup.</p>
+<h2>Which claims can be checked?</h2>
+<p>The input accepts “inhibits,” “activates,” “treats,” “is used for,” and “is studied for.” Negative wording such as “does not inhibit” is outside this vocabulary. A missing record cannot establish a negative statement. A binding annotation alone leaves an inhibition claim incomplete.</p>
+<p>Match the exact disease identifier. An indication indexed only under HER2-positive breast carcinoma does not establish an indication indexed under the broader breast cancer identifier. Accept a salt, trade name or gene alias only when database resolution identifies the intended entity uniquely. Preserve distinct drug forms and fusion identities. For an agency-specific statement, inspect the original regulator’s record.</p>
+<h2>How the comparison works</h2>
+<p>Each condition receives the same sentences. One receives database rows, one receives archived web excerpts, and one receives the sentence alone. All use the same November model and temperature. Both retrieval conditions can cite their evidence. A model working from memory can return a plausible label but has no supplied citation to verify.</p>
+<p>For the first ten literature-derived candidates, the first search used <code>{sentence} drug target mechanism original study official label</code>. For the other cases it used <code>{sentence} original study official drug label</code>. The second query used <code>{drug} {gene or disease} mechanism inhibition activation trial approval</code>. Five ranked excerpts per case were retained. These templates are recoverable from the archived requests.</p>
+<p>One challenging absent pair is gefitinib–MAP2K1. The snapshot supports gefitinib–EGFR, and EGFR signals through the RAF/MAP kinase cascade, which includes MAP2K1. A pathway relationship makes the sentence plausible but does not establish direct inhibition. The actual absence check uses Open Targets and DGIdb. This example describes a subset of the 15 absent pairs. <a href="https://reactome.org/content/detail/R-HSA-177929">EGFR signaling</a> · <a href="https://reactome.org/content/detail/R-HSA-5673001">RAF/MAP kinase cascade</a></p>
+<p>GeneGPT demonstrated genomic question answering with NCBI APIs. KG-RAG supplied SPOKE graph context to language models. This project contributes a narrower, inspectable decision rule: a reader can see which row justifies a particular verb and which lookup supports an absence label. <a href="https://doi.org/10.1093/bioinformatics/btae075">GeneGPT study</a> · <a href="https://doi.org/10.1093/bioinformatics/btae560">KG-RAG study</a></p>
+<h2>Model availability and schedule</h2>
+<p>The October pilot used Nemotron 3 Super. Its free endpoint returned an unavailable response on November 17. The November comparison uses the tested free Nemotron 3.5 Super VL endpoint for all three conditions. Recorded prompts and responses preserve both experiments. If that endpoint is unavailable, the 50-case demonstration remains usable with its archived responses; a future comparison with another model will run all conditions again under that model.</p>
+<p>The November 28 update completes the planned case-response collection and prepares the results for the December presentation. Independent source review and presentation rehearsal are the remaining milestones. The assigned presentation date should be confirmed from the course schedule.</p>
+<h2>How reviewers check an explanation</h2>
+<p>Zikang and Dev first label each source case independently using the saved evidence. They record row or relationship-query IDs and resolve disagreements before comparing consensus labels to model outputs. Because the pilot cases have already been seen, this is a retrospective review. The current counts use the provisional labels.</p>
+<p>For citation review, each reviewer marks the smallest independently checkable statement and keeps its qualifiers. “The drug inhibits BRAF and is approved for melanoma” yields two claims; a variant or jurisdiction stays attached to the claim it qualifies. Match each claim to its cited passage, checking the entities, relationship, direction, disease scope and evidence level. Record the passage and mark fully supported, partly supported, contradicted, irrelevant, missing or inaccessible. Fully supported claims divided by all emitted biomedical claims gives the primary support rate. Report pure abstentions separately and leave the rate undefined for an answer with no biomedical claims. Preserve each initial decision before reconciling disagreements.</p></html>
