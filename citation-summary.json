@@ -1,0 +1,83 @@
+{
+  "reviewer": "Nemotron 3.5 Super VL with source-window review and deterministic source/quotation checks; AI provisional",
+  "status": "complete",
+  "answers_expected": 363,
+  "answers_reviewed": 363,
+  "answers_missing": [],
+  "failed_case_reviews": [],
+  "corrections": [
+    {
+      "case_id": "T05",
+      "response_sha256": "adb6dfd407a7793a9eccc7e649bbe69d62e5e1f12a164398b8798b588965bdd0",
+      "returned_id": "Aa7a237888d7",
+      "expected_id": "Aa7a23788d7",
+      "reason": "One extra 8 in the final answer ID. Reviewed against the corresponding submitted answer; no claim or judgment edited. Raw API response preserved.",
+      "reviewed_on": "2026-11-29",
+      "reviewer": "Codex AI"
+    },
+    {
+      "case_id": "T56",
+      "response_sha256": "482b2850b7dea119828318c174da5fb7dc912c1c75cc2f84e594a9ee3b42cfec",
+      "returned_id": "A822eef63e4",
+      "expected_id": "A822eef63e9",
+      "reason": "Final ID digit mistyped. The no-evidence Ruxolitinib explanation uniquely identifies the submitted answer. No claims or judgments edited; raw response preserved. Unattached citations remain missing under the common compiler rule.",
+      "reviewed_on": "2026-11-29",
+      "reviewer": "Codex AI"
+    }
+  ],
+  "interpretation": "AI citation review covers emitted factual assertions, including assertions about database contents. Quotation matching validates text location, not entailment. The reviewer is the same model family as the tested model. Source windows can leave claims unassessable; rates are descriptive and require independent confirmation.",
+  "conditions": {
+    "database": {
+      "answers": 145,
+      "claims": 389,
+      "supported": 219,
+      "partial": 1,
+      "contradicted": 0,
+      "irrelevant": 0,
+      "missing": 27,
+      "unassessable": 142,
+      "support_rate": 0.5629820051413882,
+      "extraneous_citation_instances": 413,
+      "claims_linked_to_attached_citation": 364,
+      "support_among_linked_claims": 0.6016483516483516,
+      "answers_without_factual_claims": 0,
+      "reviewer_units": 400,
+      "excluded_procedural_or_abstention_units": 11
+    },
+    "web_search": {
+      "answers": 123,
+      "claims": 296,
+      "supported": 151,
+      "partial": 0,
+      "contradicted": 0,
+      "irrelevant": 0,
+      "missing": 27,
+      "unassessable": 118,
+      "support_rate": 0.5101351351351351,
+      "extraneous_citation_instances": 37,
+      "claims_linked_to_attached_citation": 279,
+      "support_among_linked_claims": 0.5412186379928315,
+      "answers_without_factual_claims": 0,
+      "reviewer_units": 352,
+      "excluded_procedural_or_abstention_units": 56
+    },
+    "no_evidence": {
+      "answers": 95,
+      "claims": 104,
+      "supported": 0,
+      "partial": 0,
+      "contradicted": 0,
+      "irrelevant": 0,
+      "missing": 104,
+      "unassessable": 0,
+      "support_rate": 0.0,
+      "extraneous_citation_instances": 0,
+      "claims_linked_to_attached_citation": 0,
+      "support_among_linked_claims": null,
+      "answers_without_factual_claims": 8,
+      "reviewer_units": 132,
+      "excluded_procedural_or_abstention_units": 28
+    }
+  },
+  "curation": "After AI review, Codex excluded procedural statements, decision rules and pure abstentions using claim_scope.py without using their support judgments. All units remain in the ledger. One extracted clause in T25 lost its negation; corrected to the original answer and marked unassessable. This curation is post hoc."
+}
