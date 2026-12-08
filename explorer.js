@@ -102,7 +102,7 @@
   ['#search','#label-filter','#focus-filter'].forEach(s=>$(s).addEventListener(s==='#search'?'input':'change',renderList));
   $('#reset').onclick=()=>{$('#search').value='';$('#label-filter').value='all';$('#focus-filter').value='all';renderList();};
   document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{repeat=Number(b.dataset.run);renderAnswers();updateURL();});
-  $('#show-query-log').onclick=()=>{const nodes=[el('p','Name-resolution queries identify the drug, gene or disease. Relationship queries retrieve the records used to evaluate the sentence.')];for(const [ref,s] of Object.entries(selected.sources))if(s.kind==='query')nodes.push(sourceButton(ref,s.title+' · '+ref.slice(0,15)+'…'));modal('Saved retrieval','Query log · '+selected.id,nodes);};
-  $('#copy-link').onclick=async()=>{updateURL();try{await navigator.clipboard.writeText(location.href);$('#notification').textContent='Case link copied';setTimeout(()=>$('#notification').textContent='',3000);}catch{modal('Share this case','Case link',[code(location.href)]);}};
+  if($('#show-query-log'))$('#show-query-log').onclick=()=>{const nodes=[el('p','Name-resolution queries identify the drug, gene or disease. Relationship queries retrieve the records used to evaluate the sentence.')];for(const [ref,s] of Object.entries(selected.sources))if(s.kind==='query')nodes.push(sourceButton(ref,s.title+' · '+ref.slice(0,15)+'…'));modal('Saved retrieval','Query log · '+selected.id,nodes);};
+  if($('#copy-link'))$('#copy-link').onclick=async()=>{updateURL();try{await navigator.clipboard.writeText(location.href);$('#notification').textContent='Case link copied';setTimeout(()=>$('#notification').textContent='',3000);}catch{modal('Share this case','Case link',[code(location.href)]);}};
   window.addEventListener('hashchange',readURL);readURL();
 })();
