@@ -3,7 +3,7 @@
   const data = window.ATLAS_DATA;
   const $ = s => document.querySelector(s);
   const labels = {supported:'Supported',conflict:'Conflict',disagree:'Records disagree',absent:'Absent from snapshots',incomplete:'Insufficient evidence'};
-  const arms = {database:['Database records','Open Targets + DGIdb'],web_search:['Web excerpts','Five saved search excerpts'],no_evidence:['No external evidence','Sentence only']};
+  const arms = {database:['Database records','Open Targets + DGIdb'],web_search:['Web search results','Five saved search results'],no_evidence:['No external evidence','Sentence only']};
   const judgments = {supported:'Fully supported',partial:'Partly supported',missing:'Missing citation',unassessable:'Not established from cited evidence',contradicted:'Contradicted',irrelevant:'Irrelevant'};
   let selected = data.cases[0], repeat = 1;
   const el = (tag, text, cls) => {const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
